@@ -13,8 +13,8 @@
     projectId: "dailytracker2027",
     storageBucket: "dailytracker2027.firebasestorage.app",
     messagingSenderId: "314144842685",
-    appId: "1:314144842685:web:5635253dbde13a2566a8d4",
-    measurementId: "G-CWEBZ3811C"
+    appId: "1:314144842685:web:cf3753f879ea3b2c66a8d4",
+    measurementId: "G-Q2RCJEP3YF"
   };
 
   // Initialize Firebase
