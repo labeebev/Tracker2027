@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2027 planner</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Planner"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f4f4f4);--mid:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#0c0c0c,#6a6a6a);--soft:light-dark(#efefef,#1e1e1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:26px}p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:0;min-height:44px;padding:0 14px;touch-action:manipulation}
+button.full,button[aria-pressed=true],nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.dim{color:var(--mid);font-size:14px}[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;align-items:center;gap:12px;padding-block:12px!important}
+header h1{font-size:24px;flex:1}
+nav{display:flex}nav button+button{border-left:0}
+#msg{border:1px solid var(--line);padding:10px 14px;margin-bottom:12px}
+main{padding-bottom:110px!important}
+@media(max-width:699px){nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav button{flex:1;border:0;min-height:54px}nav button+button{border-left:1px solid var(--line)}}
+</style>
+<style>
+#login{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:16px}
+#login form{width:min(380px,100%);display:grid;gap:16px;border:1px solid var(--line);padding:24px}#login h2{font-size:34px}#lm{min-height:24px}
+</style>
+<div id="login"><form id="lf"><h2>My 2027 planner</h2>
+<label>Email<input id="le" type="email" autocomplete="username" required></label>
+<label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+<button class="full" id="lb" disabled>Sign in</button><p id="lm" role="status">Loading…</p></form></div>
+<header class="wrap"><h1>My 2027 planner</h1>
+<nav aria-label="Pages"><button data-v="day">Day</button><button data-v="month">Month</button><button data-v="year">Year</button><button data-v="plans">Plans</button></nav>
+<button class="full" id="add" data-add="daily">Add plan</button></header>
+<main class="wrap"><p id="msg" role="status">Loading your plans…</p>
+<style>
+.day{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);border:1px solid var(--line)}
+.slab{background:var(--ink);color:var(--bg);padding:20px;display:flex;flex-direction:column;gap:14px}
+.slab button{border-color:var(--bg)}
+.num{font:600 clamp(150px,24vw,230px)/.8 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.03em;padding-top:12px}
+.slab h2{font-size:32px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.strip button{padding:6px 0;line-height:1.2;font-size:14px;min-height:56px}.strip button+button{border-left:0}
+.strip b{display:block;font-size:17px;font-weight:600}
+.strip button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.strip i{display:block;height:4px;margin:4px 6px 0;border:1px solid currentColor}.strip i::before{content:"";display:block;height:100%;width:var(--p);background:currentColor}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.sec h3{font-size:20px;padding:12px 16px;background:var(--soft);display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.sec+.sec{border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 16px}
+.it+.it{border-top:1px solid var(--line)}
+.tick{width:44px;height:44px;padding:0;border-width:2px;display:grid;place-items:center}
+.tick svg{width:26px;fill:none;stroke:var(--bg);stroke-width:4;visibility:hidden}
+.tick[aria-checked=true]{background:var(--ink)}.tick[aria-checked=true] svg{visibility:visible}
+.nm{font-size:18px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}.done .nm{text-decoration:line-through;text-decoration-thickness:1px}
+.nt{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px;border-left:1px solid var(--line);padding-left:10px}
+.none{padding:12px 16px}
+.empty{padding:32px 20px;display:grid;gap:16px;align-content:center}.empty button{text-align:left;padding:10px 14px}.empty b{display:block;font-weight:600}
+@media(max-width:699px){.day{grid-template-columns:minmax(0,1fr)}.slab{padding:16px}.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end}.num{font-size:120px}.slab h2{font-size:26px}}
+</style>
+<style>
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}.bar h2{flex:1;font-size:36px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-width:1px 0 0 1px}
+.cal>*{border:1px solid var(--line);border-width:0 1px 1px 0}
+.cal span{padding:4px 0;text-align:center;font-size:14px}
+.cal button{min-height:clamp(52px,9vw,92px);padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font-weight:500;background:linear-gradient(var(--soft),var(--soft)) bottom/100% var(--p,0%) no-repeat}
+.cal button.all{background:var(--ink);color:var(--bg)}.cal .now{outline:3px solid var(--ink);outline-offset:-5px}.cal .all.now{outline-color:var(--bg)}
+.cal small{font-size:13px;font-weight:400}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 18px;border:1px solid var(--line);padding:18px}
+.minis button.t{border:0;min-height:32px;padding:0;font:600 20px "Barlow Condensed","Arial Narrow",sans-serif}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.g i{aspect-ratio:1;border:1px solid light-dark(#bbb,#444)}
+.g .a{background:var(--ink);border-color:var(--ink)}.g .p{background:var(--mid);border-color:var(--mid);opacity:.55}.g .now{outline:2px solid var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 28px}.key i{display:inline-block;width:12px;height:12px;border:1px solid var(--mid);margin-right:6px}.key .a{background:var(--ink)}.key .p{background:var(--mid);opacity:.55}
+.box{border:1px solid var(--line);margin-top:12px}
+.st{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.st+.st,.pl+.pl,.lg+.lg{border-top:1px solid var(--line)}
+.st b.pc{font:600 30px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.pb{grid-column:1/-1;height:10px;border:1px solid var(--line)}.pb i{display:block;height:100%;background:var(--ink)}
+.st .dim{grid-column:1/-1}
+.pl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px}.pl>div{flex:1 1 200px}
+.lg{padding:12px 16px}.gap{margin-top:28px}
+</style>
+<div id="view"></div></main>
+<style>
+dialog{width:min(500px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:20px}
+dialog::backdrop{background:#000a}dialog form{display:grid;gap:16px}dialog h2{font-size:30px}
+label,.lb{font-weight:500;display:grid;gap:6px}
+input,textarea,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:0;background:var(--bg);padding:9px 12px;font-weight:400;-webkit-appearance:none;appearance:none}
+textarea{min-height:120px;resize:vertical}select{appearance:auto;-webkit-appearance:auto}:disabled{opacity:.55;cursor:default}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.seg button{padding:0}.seg button+button{border-left:0}
+#toast{position:fixed;z-index:9;left:50%;translate:-50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:14px;padding:8px 16px;width:max-content;max-width:calc(100vw - 32px);border:1px solid var(--bg)}
+#toast button{border-color:var(--bg)}#toast span{padding:8px 0}
+</style>
+<dialog id="pd" aria-labelledby="pt"><form id="pf"><h2 id="pt">Add plan</h2>
+<label>What do you want to do?<input id="pn" maxlength="120" required autocomplete="off"></label>
+<div class="lb"><span>Type</span><div class="seg" id="seg"><button type="button" data-p="daily">Daily</button><button type="button" data-p="two">2-day</button><button type="button" data-p="weekly">Weekly</button><button type="button" data-p="monthly">Monthly</button></div><p class="dim" id="ph"></p></div>
+<label>Start date<input id="ps" type="date" required></label>
+<label>Repeat<select id="pr"></select></label>
+<p class="dim" id="lock" hidden></p>
+<div class="row"><button type="button" data-close>Cancel</button><button class="full">Save plan</button></div></form></dialog>
+<dialog id="nd" aria-labelledby="nh"><form id="nf"><h2 id="nh">Note</h2><p class="dim" id="ns"></p>
+<label>Description (optional)<textarea id="nn" maxlength="2000"></textarea></label>
+<div class="row"><button type="button" data-close>Cancel</button><button class="full">Save note</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+<script src="config.js"></script>
+<script>
+const storage=new Promise(r=>window.storageReady=r); /* storage.js calls this after sign-in */
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* dates are 'YYYY-MM-DD' strings, compared as text */
+const D=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c,12)},S=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return S(d)},gap=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const mon=s=>plus(s,-((D(s).getDay()+6)%7)),first=s=>s.slice(0,8)+'01',mdays=s=>new Date(+s.slice(0,4),+s.slice(5,7),0).getDate(),last=s=>s.slice(0,8)+mdays(s);
+const addM=(s,n)=>{const d=D(first(s));d.setMonth(d.getMonth()+n);return S(d)};
+const F=(s,o)=>D(s).toLocaleDateString('en-GB',o),sh=s=>F(s,{weekday:'short',day:'numeric',month:'short'});
+const P={daily:'Daily',two:'2-day',weekly:'Weekly',monthly:'Monthly'},order=['daily','two','weekly','monthly'];
+const hint={daily:'One tick for each day.',two:'One plan spread over 2 days in a row. One tick when it is finished.',weekly:'Do it any day of the week, Monday to Sunday.',monthly:'Do it any day of the month.'};
+const reps={daily:[['on','Every day'],['once','Only that day']],two:[['once','Just once'],['week','Every week, same 2 days'],['month','Every month, same dates']],weekly:[['on','Every week'],['once','Only that week']],monthly:[['on','Every month'],['once','Only that month']]};
+let today=S(new Date());const open0=today<'2027-01-01'?'2027-01-01':today;
+const st={v:'day',d:open0,m:first(open0),y:+open0.slice(0,4)};
+let db=null,plans=[],days={},ready=0,over={},form=null,note=null;
+
+/* ---- which plan falls on which day ---- */
+const endOf=(p,k)=>p.plan=='two'?plus(k,1):p.plan=='weekly'?plus(k,6):p.plan=='monthly'?last(k):k;
+const tick=(id,k)=>over[k+'|'+id]||days[k]?.t?.[id]||{};
+function key(p,d){let k=null;const s=p.start,o=p.repeat=='once';
+ if(p.plan=='daily')k=d>=s&&(!o||d==s)?d:null;
+ else if(p.plan=='weekly'){const a=mon(d),b=mon(s);k=a>=b&&(!o||a==b)?a:null}
+ else if(p.plan=='monthly'){const a=first(d),b=first(s);k=a>=b&&(!o||a==b)?a:null}
+ else if(d>=s){if(o)k=gap(s,d)<2?s:null;
+  else if(p.repeat=='week'){const g=gap(s,d);k=g%7<2?plus(d,-(g%7)):null}
+  else for(const c of[d,plus(d,-1)])if(c>=s&&+c.slice(8)==Math.min(+s.slice(8),mdays(c))){k=c;break}}
+ if(!k)return null;const e=endOf(p,k);
+ if((p.pauses||[]).some(g=>e>=g.a&&(!g.b||k<=g.b))&&!tick(p.id,k).d)return null;
+ return k}
+const due=d=>plans.map(p=>({p,k:key(p,d)})).filter(x=>x.k);
+/* day squares count daily and 2-day plans */
+function score(d){const a=due(d).filter(x=>x.p.plan=='daily'||x.p.plan=='two');return{n:a.length,x:a.filter(x=>tick(x.p.id,x.k).d).length}}
+function stats(p,a,b){let done=0,miss=0,left=0,run=0,best=0,seen='';
+ for(let d=a>p.start?a:p.start;d<=b;d=plus(d,1)){const k=key(p,d);if(!k||k==seen)continue;const e=endOf(p,k);if(e>b)continue;seen=k;
+  if(tick(p.id,k).d){done++;run++;best=Math.max(best,run)}else if(e<today){miss++;run=0}else left++}
+ return{done,miss,left,run,best,pc:done+miss?Math.round(done/(done+miss)*100):null}}
+
+/* ---- saving ---- */
+const chain={};
+const queue=(k,f)=>chain[k]=(chain[k]||Promise.resolve()).then(f);
+const fail=e=>{toast(e?.code=='quota_exceeded'?'Not saved. Storage is full.':'Not saved. Check your internet and try again.');draw()};
+function saveTick(id,k,ch){if(!ready)return toast('Still loading. Try again in a moment.');
+ const ok=k+'|'+id,v={d:0,n:'',...tick(id,k),...ch,at:new Date().toISOString()};over[ok]=v;draw();
+ queue('d'+k,async()=>{const r=db.doc('days/'+k);try{
+  const has=days[k]||(await r.get()).exists;
+  await(has?r.update({t:{[id]:v}}):r.set({t:{[id]:v}}));
+  if(over[ok]===v){days[k]={t:{...days[k]?.t,[id]:v}};delete over[ok]}}catch(e){if(over[ok]===v)delete over[ok];fail(e)}})}
+const savePlan=p=>{const{id,...x}=p;return queue('p'+id,()=>db.doc('plans/'+id).set(x)).catch(e=>{fail(e);throw e})};
+
+/* ---- pages ---- */
+const chk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+const wk=['M','T','W','T','F','S','S'];
+function when(p,k,d){const e=endOf(p,k),n=gap(d,e);
+ if(p.plan=='two')return`Day ${gap(k,d)+1} of 2 · ${sh(k)} to ${sh(e)}`;
+ if(p.plan=='daily')return'';
+ return n?`${n+1} days left this ${p.plan=='weekly'?'week':'month'}`:`Last day of the ${p.plan=='weekly'?'week':'month'}`}
+function item({p,k},d){const t=tick(p.id,k),w=when(p,k,d);return`<div class="it ${t.d?'done':''}"><button class="tick" role="checkbox" aria-checked="${!!t.d}" aria-label="${esc(p.name)}" data-t="${esc(p.id)}" data-k="${k}">${chk}</button><div><div class="nm">${esc(p.name)}</div>${w&&!t.d?`<div class="dim">${w}</div>`:''}${t.n?`<div class="nt">${esc(t.n)}</div>`:''}</div><button data-n="${esc(p.id)}" data-k="${k}">${t.n?'Edit note':'Add note'}</button></div>`}
+const vDay=()=>{const d=st.d,a=due(d),m=mon(d),x=a.filter(i=>tick(i.p.id,i.k).d).length,g=gap(today,d);
+ const strip=wk.map((w,i)=>{const c=plus(m,i),s=score(c);return`<button data-d="${c}" aria-pressed="${c==d}" aria-label="${F(c,{weekday:'long',day:'numeric',month:'long'})}">${w}<b>${+c.slice(8)}</b><i style="--p:${s.n?s.x/s.n*100:0}%"></i></button>`}).join('');
+ const rel=g==0?'Today':g==1?'Tomorrow':g==-1?'Yesterday':g>0?`In ${g} days`:`${-g} days ago`;
+ return`<div class="day"><div class="slab"><div class="top"><div class="num">${+d.slice(8)}</div><div><h2>${F(d,{weekday:'long'})}</h2><p>${F(d,{month:'long',year:'numeric'})}</p><p>${rel}${a.length?` · ${x} of ${a.length} done`:''}</p></div></div>
+ <div class="strip">${strip}</div><div class="row"><button data-d="${plus(d,-7)}" aria-label="Previous week">‹ Week</button><button data-d="${today}">Today</button><button data-d="${plus(d,7)}" aria-label="Next week">Week ›</button></div></div>
+ <div>${plans.length?order.map(t=>{const l=a.filter(i=>i.p.plan==t);return`<section class="sec"><h3>${P[t]}<span>${l.length?l.filter(i=>tick(i.p.id,i.k).d).length+' / '+l.length:''}</span></h3>${l.map(i=>item(i,d)).join('')||`<p class="none dim">Nothing here for this day.</p>`}</section>`}).join(''):first1()}</div></div>`};
+const first1=()=>ready?`<div class="empty"><h2>Add your first plan</h2>${order.map(t=>`<button data-add="${t}"><b>${P[t]}</b><span class="dim">${hint[t]}</span></button>`).join('')}</div>`:'';
+function rows(a,b,empty){const l=order.flatMap(t=>plans.filter(p=>p.plan==t)).map(p=>({p,s:stats(p,a,b)})).filter(x=>x.s.done+x.s.miss+x.s.left);
+ return l.length?`<div class="box">${l.map(({p,s})=>`<div class="st"><div class="nm">${esc(p.name)} <span class="dim">${P[p.plan]}</span></div><b class="pc">${s.pc==null?'–':s.pc+'%'}</b><div class="pb"><i style="width:${s.pc||0}%"></i></div><div class="dim">${s.done} done · ${s.miss} missed · ${s.left} left${p.repeat!='once'?` · streak ${s.run}, best ${s.best}`:''}</div></div>`).join('')}</div>`:`<p class="dim">${empty}</p>`}
+const vMonth=()=>{const m=st.m,n=mdays(m),off=(D(m).getDay()+6)%7;let c=wk.map(w=>`<span>${w}</span>`).join('')+'<span></span>'.repeat(off);
+ for(let i=0;i<n;i++){const d=plus(m,i),s=score(d);c+=`<button data-go="${d}" class="${s.n&&s.x==s.n?'all':''} ${d==today?'now':''}" style="--p:${s.n?s.x/s.n*100:0}%" aria-label="${sh(d)}, ${s.x} of ${s.n} done">${i+1}<small>${s.n?s.x+'/'+s.n:''}</small></button>`}
+ c+='<span></span>'.repeat((7-(off+n)%7)%7);
+ const notes=[];for(const k in days)for(const p of plans){const t=tick(p.id,k),e=endOf(p,k);if(t.n&&e>=m&&e<=last(m))notes.push({k,p,t})}
+ notes.sort((a,b)=>a.k<b.k?1:-1);
+ return`<div class="bar"><h2>${F(m,{month:'long',year:'numeric'})}</h2><button data-m="-1" aria-label="Previous month">‹</button><button data-m="1" aria-label="Next month">›</button></div><div class="cal">${c}</div><p class="dim" style="margin:10px 0 28px">Counts daily and 2-day plans. A black square means everything was done. Tap a day to open it.</p>
+ <h2>This month by plan</h2>${rows(m,last(m),'No plans in this month yet.')}
+ ${notes.length?`<h2 class="gap">Notes</h2><div class="box">${notes.map(({k,p,t})=>`<div class="lg"><b>${esc(p.name)}</b> <span class="dim">${p.plan=='monthly'?F(k,{month:'long'}):p.plan=='weekly'?'Week of '+sh(k):sh(k)}</span><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(t.n)}</div></div>`).join('')}</div>`:''}`};
+const vYear=()=>{const y=st.y;let c='';for(let i=1;i<13;i++){const m=y+'-'+String(i).padStart(2,'0')+'-01';let g='<b></b>'.repeat((D(m).getDay()+6)%7);
+ for(let j=0;j<mdays(m);j++){const d=plus(m,j),s=score(d);g+=`<i class="${s.x?(s.x==s.n?'a':'p'):''} ${d==today?'now':''}"></i>`}
+ c+=`<div><button class="t" data-gm="${m}">${F(m,{month:'long'})}</button><div class="g">${g}</div></div>`}
+ return`<div class="bar"><h2>${y}</h2><button data-y="-1" aria-label="Previous year">‹</button><button data-y="1" aria-label="Next year">›</button></div><div class="minis">${c}</div><div class="key dim"><span><i class="a"></i>All done</span><span><i class="p"></i>Some done</span><span><i></i>None done</span><span>Counts daily and 2-day plans</span></div><h2>The year by plan</h2>${rows(y+'-01-01',y+'-12-31','No plans in this year yet.')}`};
+const paused=p=>(p.pauses||[]).some(g=>!g.b);
+const vPlans=()=>`<div class="bar"><h2>All plans</h2><button id="out">Sign out</button></div>`+(plans.length?order.map(t=>{const l=plans.filter(p=>p.plan==t);return l.length?`<h2 class="gap">${P[t]}</h2><div class="box">${l.map(p=>`<div class="pl"><div><div class="nm">${esc(p.name)}</div><div class="dim">${paused(p)?'Paused · ':''}${reps[t].find(r=>r[0]==p.repeat)?.[1]||''} · from ${F(p.start,{day:'numeric',month:'short',year:'numeric'})}</div></div><button data-e="${esc(p.id)}">Edit</button>${p.repeat!='once'?`<button data-z="${esc(p.id)}">${paused(p)?'Restart':'Pause'}</button>`:''}<button data-x="${esc(p.id)}">Delete</button></div>`).join('')}</div>`:''}).join(''):first1());
+function draw(){const a=document.activeElement,f=a&&$('view').contains(a)?[...a.attributes].filter(x=>x.name.startsWith('data-')).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join(''):'';
+ $('view').innerHTML={day:vDay,month:vMonth,year:vYear,plans:vPlans}[st.v]();
+ if(f)$('view').querySelector(f)?.focus({preventScroll:true});
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v==st.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+
+/* ---- forms ---- */
+let tm;function toast(s,undo){const t=$('toast'),b=t.lastChild;t.firstChild.textContent=s;b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,undo?8000:4000)}
+function setType(t,rep){form.plan=t;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==t));$('ph').textContent=hint[t];$('pr').innerHTML=reps[t].map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');$('pr').value=rep||reps[t][0][0]}
+function openPlan(p,t){if(!ready)return toast('Still loading. Try again in a moment.');
+ form={id:p?.id||null};$('pt').textContent=p?'Edit plan':'Add plan';$('pn').value=p?.name||'';$('ps').value=p?.start||(st.v=='day'?st.d:open0);setType(p?.plan||t,p?.repeat);
+ const used=!!p&&Object.values(days).some(x=>x.t?.[p.id]);
+ document.querySelectorAll('#seg button').forEach(b=>b.disabled=used);$('pr').disabled=used;$('ps').disabled=used;$('lock').hidden=!used;$('lock').textContent='This plan already has ticks or notes, so only its name can change. For a new type or date, pause it and add a new plan.';
+ $('pd').showModal();if(!p)$('pn').focus()}
+function openNote(id,k,txt){const p=plans.find(x=>x.id==id);if(!p)return;note={id,k};$('nh').textContent=p.name;$('ns').textContent=p.plan=='monthly'?F(k,{month:'long',year:'numeric'}):k==endOf(p,k)?sh(k):sh(k)+' to '+sh(endOf(p,k));$('nn').value=txt??tick(id,k).n??'';$('nd').showModal()}
+$('pf').onsubmit=e=>{e.preventDefault();const name=$('pn').value.trim(),start=$('ps').value;if(!name||!start)return;
+ const old=plans.find(p=>p.id==form.id),p={pauses:[],at:new Date().toISOString(),...old,id:form.id||db.collection('plans').doc().id,name,plan:form.plan,start,repeat:$('pr').value};
+ $('pd').close();const isNew=!old;plans=old?plans.map(x=>x.id==p.id?p:x):[...plans,p];draw();
+ savePlan(p).then(()=>toast(isNew?(p.start>st.d||st.v!='day'?'Plan added. It starts on '+sh(p.start)+'.':'Plan added.'):'Plan saved.'),()=>{plans=old?plans.map(x=>x.id==p.id?old:x):plans.filter(x=>x.id!=p.id);draw()})};
+$('nf').onsubmit=e=>{e.preventDefault();$('nd').close();const n=$('nn').value.trim();if(n!=(tick(note.id,note.k).n||''))saveTick(note.id,note.k,{n})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const s=b.dataset,p=i=>plans.find(x=>x.id==i);
+ if(s.v){st.v=s.v;draw();scrollTo(0,0)}else if(s.add)openPlan(null,s.add);else if('close'in s)b.closest('dialog').close();else if(s.p)setType(s.p);
+ else if(s.d){st.d=s.d;draw()}else if(s.go){st.d=s.go;st.v='day';draw();scrollTo(0,0)}
+ else if(s.m){st.m=addM(st.m,+s.m);draw()}else if(s.gm){st.m=s.gm;st.v='month';draw();scrollTo(0,0)}else if(s.y){st.y+=+s.y;draw()}
+ else if(s.t)saveTick(s.t,s.k,{d:tick(s.t,s.k).d?0:1});else if(s.n)openNote(s.n,s.k);else if(s.e)openPlan(p(s.e));
+ else if(s.z){const o=p(s.z),g=paused(o)?o.pauses.map(x=>x.b?x:{...x,b:plus(today,-1)}).filter(x=>x.a<=x.b):[...(o.pauses||[]),{a:today}];savePlan({...o,pauses:g}).then(()=>toast(paused(o)?'Plan restarted.':'Plan paused. Past ticks are kept.'),()=>{})}
+ else if(s.x){const o=p(s.x);queue('p'+o.id,()=>db.doc('plans/'+o.id).delete()).then(()=>toast('Deleted “'+(o.name.length>30?o.name.slice(0,30)+'…':o.name)+'”.',()=>savePlan(o).catch(()=>{})),fail)}});
+
+/* ---- start ---- */
+const roll=()=>{const n=S(new Date());if(n!=today){if(st.d==today)st.d=n;today=n;draw()}};
+setInterval(roll,30000);document.addEventListener('visibilitychange',roll);
+function start(h){if(h?.st){Object.assign(st,h.st);if(h.note)h.wait=1}draw();
+ const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+ let timer;storage.then(()=>timer=setTimeout(()=>say('Your plans can’t be reached yet. Check your internet. This page keeps trying.'),10000));
+ const got={},on=(c,s,f)=>{f(s);if(!s.metadata.fromCache)got[c]=1;if(got.p&&got.d&&!ready){ready=1;clearTimeout(timer);say('');
+  if(h?.form){openPlan(plans.find(p=>p.id==h.form.id),h.form.plan);if(!$('ps').disabled)setType(h.form.plan,h.form.r);$('pn').value=h.form.n;$('ps').value=h.form.s}else if(h?.note)openNote(h.note.id,h.note.k,h.note.t)}draw()};
+ const err=()=>{clearTimeout(timer);ready=0;say('The connection to your saved plans stopped. Close this page and open it again.');draw()};
+ storage.then(x=>{db=x;
+  db.collection('plans').onSnapshot(s=>on('p',s,s=>plans=s.docs.map(d=>({...d.data(),id:d.id})).filter(p=>P[p.plan]&&/^\d{4}-\d\d-\d\d$/.test(p.start)).sort((a,b)=>String(a.at)<String(b.at)?-1:1)),err);
+  db.collection('days').onSnapshot(s=>on('d',s,s=>{days={};s.docs.forEach(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.id))days[d.id]=d.data()})}),err)},err)}
+start();
+}
+</script><script type="module" src="storage.js"></script></body></html>
