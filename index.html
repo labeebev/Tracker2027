@@ -25,7 +25,7 @@ header h1{font-size:24px;flex:1}
 nav{display:flex}nav button+button{border-left:0}
 #msg{border:1px solid var(--line);padding:10px 14px;margin-bottom:12px}
 main{padding-bottom:110px!important}
-@media(max-width:699px){nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav button{flex:1;border:0;min-height:54px}nav button+button{border-left:1px solid var(--line)}}
+@media(max-width:699px){nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav button{flex:1;border:0;min-height:54px;padding:0}nav button+button{border-left:1px solid var(--line)}}
 </style>
 <style>
 #login{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:16px}
@@ -36,7 +36,7 @@ main{padding-bottom:110px!important}
 <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
 <button class="full" id="lb" disabled>Sign in</button><p id="lm" role="status">Loading…</p></form></div>
 <header class="wrap"><h1>My 2027 planner</h1>
-<nav aria-label="Pages"><button data-v="day">Day</button><button data-v="month">Month</button><button data-v="year">Year</button><button data-v="plans">Plans</button></nav>
+<nav aria-label="Pages"><button data-v="day">Day</button><button data-v="month">Month</button><button data-v="year">Year</button><button data-v="stats">Stats</button><button data-v="plans">Plans</button></nav>
 <button class="full" id="add" data-add="daily">Add plan</button></header>
 <main class="wrap"><p id="msg" role="status">Loading your plans…</p>
 <style>
@@ -84,6 +84,23 @@ main{padding-bottom:110px!important}
 .st .dim{grid-column:1/-1}
 .pl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px}.pl>div{flex:1 1 200px}
 .lg{padding:12px 16px}.gap{margin-top:28px}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-bottom:18px}.sg button{padding:0}.sg button+button{border-left:0}
+.fig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}.fig div{padding:14px 16px}.fig div+div{border-left:1px solid var(--line)}.fig div:first-child{background:var(--ink);color:var(--bg)}
+.fig b{display:block;font:600 44px/1 "Barlow Condensed","Arial Narrow",sans-serif}.fig small{font-size:26px}
+@media(max-width:560px){.fig{grid-template-columns:repeat(2,minmax(0,1fr))}.fig div:nth-child(3){border-left:0}.fig div:nth-child(n+3){border-top:1px solid var(--line)}}
+.two{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.ch{border:1px solid var(--line);margin-top:12px;padding:12px 16px 8px}.ch>p{min-height:24px;font-weight:500}
+.mx{line-height:1.2;margin-top:4px}.cols{position:relative;display:flex;gap:2px;height:170px;border-bottom:1px solid var(--line)}
+.cols::before{content:"";position:absolute;inset:0 0 auto;border-top:1px solid light-dark(#ddd,#333)}
+.cols button{flex:1;border:0;padding:0;min-height:0;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.cols i{display:block;width:100%;max-width:26px;height:var(--h);background:var(--ink);border-radius:4px 4px 0 0}
+.cols:has(:hover) button:not(:hover) i,.cols:not(:has(:hover)):has([aria-pressed=true]) button:not([aria-pressed=true]) i{background:var(--mid)}.cols button[aria-pressed=true]{background:none}
+.xs{display:flex;gap:2px}.xs span{flex:1;text-align:center;font-size:13px;white-space:nowrap;display:flex;justify-content:center;width:0}
+.ct{padding:14px 16px}.ct+.ct{border-top:1px solid var(--line)}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}.cr .nm{font-weight:600}.cr b.pc{font:600 30px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.cr .pb,.cr .dim{grid-column:1/-1}.su{margin-top:12px;padding-left:18px}.su .nm{font-size:16px;font-weight:500}.su .pb{height:6px}.su b.pc{font-size:22px}
+.cb{padding:14px 16px}.cb+.cb{border-top:1px solid var(--line)}.cb .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cb .hd h3{flex:1 1 140px;font-size:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.cb .chips{margin-top:12px}.chips .nw{border-style:dashed}
 </style>
 <div id="view"></div></main>
 <style>
@@ -91,21 +108,27 @@ dialog{width:min(500px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border
 dialog::backdrop{background:#000a}dialog form{display:grid;gap:16px}dialog h2{font-size:30px}
 label,.lb{font-weight:500;display:grid;gap:6px}
 input,textarea,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:0;background:var(--bg);padding:9px 12px;font-weight:400;-webkit-appearance:none;appearance:none}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:500;padding:0 0 6px}#nf .row label{font-weight:400}
 textarea{min-height:120px;resize:vertical}select{appearance:auto;-webkit-appearance:auto}:disabled{opacity:.55;cursor:default}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.seg button{padding:0}.seg button+button{border-left:0}
 #toast{position:fixed;z-index:9;left:50%;translate:-50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:14px;padding:8px 16px;width:max-content;max-width:calc(100vw - 32px);border:1px solid var(--bg)}
 #toast button{border-color:var(--bg)}#toast span{padding:8px 0}
 </style>
 <dialog id="pd" aria-labelledby="pt"><form id="pf"><h2 id="pt">Add plan</h2>
-<label>What do you want to do?<input id="pn" maxlength="120" required autocomplete="off"></label>
-<div class="lb"><span>Type</span><div class="seg" id="seg"><button type="button" data-p="daily">Daily</button><button type="button" data-p="two">2-day</button><button type="button" data-p="weekly">Weekly</button><button type="button" data-p="monthly">Monthly</button></div><p class="dim" id="ph"></p></div>
+<div class="lb"><span>Category</span><div class="chips" id="pc"></div></div>
+<div class="lb" id="pub" hidden><span>Subcategory (optional)</span><div class="chips" id="pu"></div></div>
+<label><span id="pnl">Name (optional)</span><input id="pn" maxlength="120" autocomplete="off"></label><p class="dim" id="pw" role="status"></p>
+<div class="lb"><span>Type</span><div class="chips" id="seg"><button type="button" data-p="daily">Daily</button><button type="button" data-p="two">2-day</button><button type="button" data-p="flex">Any day</button><button type="button" data-p="weekly">Weekly</button><button type="button" data-p="monthly">Monthly</button></div><p class="dim" id="ph"></p></div>
 <label>Start date<input id="ps" type="date" required></label>
-<label>Repeat<select id="pr"></select></label>
+<label><span id="prl">Repeat</span><select id="pr"></select></label>
 <p class="dim" id="lock" hidden></p>
 <div class="row"><button type="button" data-close>Cancel</button><button class="full">Save plan</button></div></form></dialog>
 <dialog id="nd" aria-labelledby="nh"><form id="nf"><h2 id="nh">Note</h2><p class="dim" id="ns"></p>
+<fieldset id="tb"><legend>Time spent (optional)</legend><div class="row"><label>Hours<input id="nhr" type="number" inputmode="numeric" min="0" max="99" step="1"></label><label>Minutes<input id="nmi" type="number" inputmode="numeric" min="0" max="59" step="1"></label></div></fieldset>
 <label>Description (optional)<textarea id="nn" maxlength="2000"></textarea></label>
-<div class="row"><button type="button" data-close>Cancel</button><button class="full">Save note</button></div></form></dialog>
+<div class="row"><button type="button" data-close>Cancel</button><button class="full">Save</button></div></form></dialog>
+<dialog id="kd" aria-labelledby="kt"><form id="kf"><h2 id="kt"></h2><label>Name<input id="kn" maxlength="60" required autocomplete="off"></label><p class="dim" id="kw" role="status"></p>
+<div class="row"><button type="button" data-close>Cancel</button><button class="full">Save</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
 <script src="config.js"></script>
 <script>
@@ -118,18 +141,24 @@ const plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return S(d)},gap=(a,b)=
 const mon=s=>plus(s,-((D(s).getDay()+6)%7)),first=s=>s.slice(0,8)+'01',mdays=s=>new Date(+s.slice(0,4),+s.slice(5,7),0).getDate(),last=s=>s.slice(0,8)+mdays(s);
 const addM=(s,n)=>{const d=D(first(s));d.setMonth(d.getMonth()+n);return S(d)};
 const F=(s,o)=>D(s).toLocaleDateString('en-GB',o),sh=s=>F(s,{weekday:'short',day:'numeric',month:'short'});
-const P={daily:'Daily',two:'2-day',weekly:'Weekly',monthly:'Monthly'},order=['daily','two','weekly','monthly'];
-const hint={daily:'One tick for each day.',two:'One plan spread over 2 days in a row. One tick when it is finished.',weekly:'Do it any day of the week, Monday to Sunday.',monthly:'Do it any day of the month.'};
-const reps={daily:[['on','Every day'],['once','Only that day']],two:[['once','Just once'],['week','Every week, same 2 days'],['month','Every month, same dates']],weekly:[['on','Every week'],['once','Only that week']],monthly:[['on','Every month'],['once','Only that month']]};
+const P={daily:'Daily',two:'2-day',flex:'Any day',weekly:'Weekly',monthly:'Monthly'},order=['daily','two','flex','weekly','monthly'];
+const hint={daily:'One tick for each day.',two:'One plan spread over 2 days in a row. One tick when it is finished.',flex:'No fixed day. Tick it on each day you do it, once, twice or more in a week.',weekly:'Do it any day of the week, Monday to Sunday.',monthly:'Do it any day of the month.'};
+const reps={daily:[['on','Every day'],['once','Only that day']],two:[['once','Just once'],['week','Every week, same 2 days'],['month','Every month, same dates']],flex:[['0','No target, just log it'],...[1,2,3,4,5,6].map(n=>[String(n),n+(n>1?' times':' time')+' a week'])],weekly:[['on','Every week'],['once','Only that week']],monthly:[['on','Every month'],['once','Only that month']]};
 let today=S(new Date());const open0=today<'2027-01-01'?'2027-01-01':today;
-const st={v:'day',d:open0,m:first(open0),y:+open0.slice(0,4)};
-let db=null,plans=[],days={},ready=0,over={},form=null,note=null;
+const st={v:'day',pt:'plans',sr:'month',sa:open0,d:open0,m:first(open0),y:+open0.slice(0,4)};
+let db=null,cats=[],kf=null,plans=[],days={},ready=0,over={},form=null,note=null;
 
+/* ---- categories: {id,name,o,time,off,subs:{sid:{name,o,off}}}. Removed ones stay as off, so old plans keep their label ---- */
+const cat=i=>cats.find(c=>c.id==i),live=()=>cats.filter(c=>!c.off),subs=c=>Object.entries(c?.subs||{}).map(([id,x])=>({id,...x})).filter(x=>!x.off).sort((a,b)=>(a.o||0)-(b.o||0));
+const subN=p=>cat(p.cat)?.subs?.[p.sub]?.name||'',catN=p=>cat(p.cat)?.name||'';
+const label=p=>p.name||subN(p)||catN(p)||'Plan';
+const place=p=>[catN(p),subN(p)].filter(x=>x&&x!=label(p)).join(' · ');
+const hm=m=>{const h=Math.floor(m/60),n=m%60;return[h?h+' h':'',n||!h?n+' min':''].filter(Boolean).join(' ')};
 /* ---- which plan falls on which day ---- */
 const endOf=(p,k)=>p.plan=='two'?plus(k,1):p.plan=='weekly'?plus(k,6):p.plan=='monthly'?last(k):k;
 const tick=(id,k)=>over[k+'|'+id]||days[k]?.t?.[id]||{};
 function key(p,d){let k=null;const s=p.start,o=p.repeat=='once';
- if(p.plan=='daily')k=d>=s&&(!o||d==s)?d:null;
+ if(p.plan=='daily'||p.plan=='flex')k=d>=s&&(!o||d==s)?d:null;
  else if(p.plan=='weekly'){const a=mon(d),b=mon(s);k=a>=b&&(!o||a==b)?a:null}
  else if(p.plan=='monthly'){const a=first(d),b=first(s);k=a>=b&&(!o||a==b)?a:null}
  else if(d>=s){if(o)k=gap(s,d)<2?s:null;
@@ -141,10 +170,17 @@ function key(p,d){let k=null;const s=p.start,o=p.repeat=='once';
 const due=d=>plans.map(p=>({p,k:key(p,d)})).filter(x=>x.k);
 /* day squares count daily and 2-day plans */
 function score(d){const a=due(d).filter(x=>x.p.plan=='daily'||x.p.plan=='two');return{n:a.length,x:a.filter(x=>tick(x.p.id,x.k).d).length}}
-function stats(p,a,b){let done=0,miss=0,left=0,run=0,best=0,seen='';
- for(let d=a>p.start?a:p.start;d<=b;d=plus(d,1)){const k=key(p,d);if(!k||k==seen)continue;const e=endOf(p,k);if(e>b)continue;seen=k;
-  if(tick(p.id,k).d){done++;run++;best=Math.max(best,run)}else if(e<today){miss++;run=0}else left++}
- return{done,miss,left,run,best,pc:done+miss?Math.round(done/(done+miss)*100):null}}
+/* Any-day plans: each ticked day is one log. With a weekly target, what is short of it counts as missed once the week is over. */
+const inWeek=(p,m)=>[0,1,2,3,4,5,6].map(i=>plus(m,i)).filter(d=>key(p,d)),logged=(p,m)=>inWeek(p,m).filter(d=>tick(p.id,d).d).length;
+function flex(p,a,b){const out=[],goal=+p.repeat||0;for(let d=a>p.start?a:p.start;d<=b;d=plus(d,1)){const t=key(p,d)?tick(p.id,d):{};if(t.d||t.m)out.push({p,k:d,x:d,m:t.m||0,s:!t.d?'time':goal?'done':'log'})}
+ if(goal)for(let e=plus(mon(a),6);e<=b;e=plus(e,7)){if(e<p.start)continue;const m=plus(e,-6),n=Math.min(goal,inWeek(p,m).length)-logged(p,m);for(let i=0;i<n;i++)out.push({p,k:e,x:e,m:0,s:e<today?'miss':'left'})}
+ return out}
+/* A finished plan counts on the day it was ticked, an unfinished one on its last day. */
+function wins(p,a,b){if(p.plan=='flex')return flex(p,a,b);const out=[];let seen='';for(let d=a>p.start?a:p.start;d<=b;d=plus(d,1)){const k=key(p,d);if(!k||k==seen)continue;seen=k;
+  const e=endOf(p,k),t=tick(p.id,k),x=(t.d||t.m)&&t.on>=k&&t.on<=e?t.on:e;if(x<a||x>b)continue;out.push({p,k,x,m:t.m||0,s:t.d?'done':e<today?'miss':'left'})}return out}
+const pct=(d,m)=>d+m?Math.round(d/(d+m)*100):null;
+function sum(l){const o={done:0,miss:0,left:0,log:0,time:0,m:0};for(const w of l){o[w.s]++;o.m+=w.m}o.pc=pct(o.done,o.miss);return o}
+function stats(p,a,b){const l=wins(p,a,b),o=sum(l);let run=0,best=0;for(const w of l)if(w.s=='done')best=Math.max(best,++run);else if(w.s=='miss')run=0;return{...o,run,best}}
 
 /* ---- saving ---- */
 const chain={};
@@ -156,25 +192,29 @@ function saveTick(id,k,ch){if(!ready)return toast('Still loading. Try again in a
   const has=days[k]||(await r.get()).exists;
   await(has?r.update({t:{[id]:v}}):r.set({t:{[id]:v}}));
   if(over[ok]===v){days[k]={t:{...days[k]?.t,[id]:v}};delete over[ok]}}catch(e){if(over[ok]===v)delete over[ok];fail(e)}})}
+const saveCat=(id,ch,make)=>ready?queue('c'+id,()=>make?db.doc('cats/'+id).set(ch):db.doc('cats/'+id).update(ch)).catch(e=>{fail(e);throw e}):(toast('Still loading. Try again in a moment.'),Promise.reject());
 const savePlan=p=>{const{id,...x}=p;return queue('p'+id,()=>db.doc('plans/'+id).set(x)).catch(e=>{fail(e);throw e})};
 
+const told=o=>[o.done+o.miss+o.left||!o.log?`${o.done} done · ${o.miss} missed · ${o.left} left`:'',o.log?o.log+' logged':'',o.m?hm(o.m):''].filter(Boolean).join(' · ');
+const big=o=>o.pc!=null?o.pc+'%':o.log?o.log+'×':'–',pbar=o=>o.pc==null&&o.log?'':`<div class="pb"><i style="width:${o.pc||0}%"></i></div>`;
 /* ---- pages ---- */
 const chk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
 const wk=['M','T','W','T','F','S','S'];
 function when(p,k,d){const e=endOf(p,k),n=gap(d,e);
  if(p.plan=='two')return`Day ${gap(k,d)+1} of 2 · ${sh(k)} to ${sh(e)}`;
  if(p.plan=='daily')return'';
+ if(p.plan=='flex'){const c=logged(p,mon(d)),g=+p.repeat;return g?`${c} of ${g} this week`:c?`${c} ${c>1?'times':'time'} this week`:'Not yet this week'}
  return n?`${n+1} days left this ${p.plan=='weekly'?'week':'month'}`:`Last day of the ${p.plan=='weekly'?'week':'month'}`}
-function item({p,k},d){const t=tick(p.id,k),w=when(p,k,d);return`<div class="it ${t.d?'done':''}"><button class="tick" role="checkbox" aria-checked="${!!t.d}" aria-label="${esc(p.name)}" data-t="${esc(p.id)}" data-k="${k}">${chk}</button><div><div class="nm">${esc(p.name)}</div>${w&&!t.d?`<div class="dim">${w}</div>`:''}${t.n?`<div class="nt">${esc(t.n)}</div>`:''}</div><button data-n="${esc(p.id)}" data-k="${k}">${t.n?'Edit note':'Add note'}</button></div>`}
-const vDay=()=>{const d=st.d,a=due(d),m=mon(d),x=a.filter(i=>tick(i.p.id,i.k).d).length,g=gap(today,d);
+function item({p,k},d){const t=tick(p.id,k),w=when(p,k,d);return`<div class="it ${t.d?'done':''}"><button class="tick" role="checkbox" aria-checked="${!!t.d}" aria-label="${esc(label(p))}" data-t="${esc(p.id)}" data-k="${k}">${chk}</button><div><div class="nm">${esc(label(p))}</div>${place(p)||w&&(!t.d||p.plan=='flex')||t.m?`<div class="dim">${[esc(place(p)),t.d&&p.plan!='flex'?'':w,t.m?hm(t.m):''].filter(Boolean).join(' · ')}</div>`:''}${t.n?`<div class="nt">${esc(t.n)}</div>`:''}</div><button data-n="${esc(p.id)}" data-k="${k}">${cat(p.cat)?.time||t.m?'Time, note':t.n?'Edit note':'Add note'}</button></div>`}
+const vDay=()=>{const d=st.d,a=due(d),m=mon(d),fx=a.filter(i=>i.p.plan!='flex'),x=fx.filter(i=>tick(i.p.id,i.k).d).length,g=gap(today,d);
  const strip=wk.map((w,i)=>{const c=plus(m,i),s=score(c);return`<button data-d="${c}" aria-pressed="${c==d}" aria-label="${F(c,{weekday:'long',day:'numeric',month:'long'})}">${w}<b>${+c.slice(8)}</b><i style="--p:${s.n?s.x/s.n*100:0}%"></i></button>`}).join('');
  const rel=g==0?'Today':g==1?'Tomorrow':g==-1?'Yesterday':g>0?`In ${g} days`:`${-g} days ago`;
- return`<div class="day"><div class="slab"><div class="top"><div class="num">${+d.slice(8)}</div><div><h2>${F(d,{weekday:'long'})}</h2><p>${F(d,{month:'long',year:'numeric'})}</p><p>${rel}${a.length?` · ${x} of ${a.length} done`:''}</p></div></div>
+ return`<div class="day"><div class="slab"><div class="top"><div class="num">${+d.slice(8)}</div><div><h2>${F(d,{weekday:'long'})}</h2><p>${F(d,{month:'long',year:'numeric'})}</p><p>${rel}${fx.length?` · ${x} of ${fx.length} done`:''}</p></div></div>
  <div class="strip">${strip}</div><div class="row"><button data-d="${plus(d,-7)}" aria-label="Previous week">‹ Week</button><button data-d="${today}">Today</button><button data-d="${plus(d,7)}" aria-label="Next week">Week ›</button></div></div>
- <div>${plans.length?order.map(t=>{const l=a.filter(i=>i.p.plan==t);return`<section class="sec"><h3>${P[t]}<span>${l.length?l.filter(i=>tick(i.p.id,i.k).d).length+' / '+l.length:''}</span></h3>${l.map(i=>item(i,d)).join('')||`<p class="none dim">Nothing here for this day.</p>`}</section>`}).join(''):first1()}</div></div>`};
+ <div>${plans.length?order.map(t=>{const l=a.filter(i=>i.p.plan==t);return t=='flex'&&!l.length?'':`<section class="sec"><h3>${P[t]}<span>${l.length?l.filter(i=>tick(i.p.id,i.k).d).length+' / '+l.length:''}</span></h3>${l.map(i=>item(i,d)).join('')||`<p class="none dim">Nothing here for this day.</p>`}</section>`}).join(''):first1()}</div></div>`};
 const first1=()=>ready?`<div class="empty"><h2>Add your first plan</h2>${order.map(t=>`<button data-add="${t}"><b>${P[t]}</b><span class="dim">${hint[t]}</span></button>`).join('')}</div>`:'';
-function rows(a,b,empty){const l=order.flatMap(t=>plans.filter(p=>p.plan==t)).map(p=>({p,s:stats(p,a,b)})).filter(x=>x.s.done+x.s.miss+x.s.left);
- return l.length?`<div class="box">${l.map(({p,s})=>`<div class="st"><div class="nm">${esc(p.name)} <span class="dim">${P[p.plan]}</span></div><b class="pc">${s.pc==null?'–':s.pc+'%'}</b><div class="pb"><i style="width:${s.pc||0}%"></i></div><div class="dim">${s.done} done · ${s.miss} missed · ${s.left} left${p.repeat!='once'?` · streak ${s.run}, best ${s.best}`:''}</div></div>`).join('')}</div>`:`<p class="dim">${empty}</p>`}
+function rows(a,b,empty){const l=order.flatMap(t=>plans.filter(p=>p.plan==t)).map(p=>({p,s:stats(p,a,b)})).filter(x=>x.s.done+x.s.miss+x.s.left+x.s.log+x.s.time);
+ return l.length?`<div class="box">${l.map(({p,s})=>`<div class="st"><div class="nm">${esc(label(p))} <span class="dim">${P[p.plan]}</span></div><b class="pc">${big(s)}</b>${pbar(s)}<div class="dim">${told(s)}${p.repeat!='once'&&p.plan!='flex'?` · streak ${s.run}, best ${s.best}`:''}</div></div>`).join('')}</div>`:`<p class="dim">${empty}</p>`}
 const vMonth=()=>{const m=st.m,n=mdays(m),off=(D(m).getDay()+6)%7;let c=wk.map(w=>`<span>${w}</span>`).join('')+'<span></span>'.repeat(off);
  for(let i=0;i<n;i++){const d=plus(m,i),s=score(d);c+=`<button data-go="${d}" class="${s.n&&s.x==s.n?'all':''} ${d==today?'now':''}" style="--p:${s.n?s.x/s.n*100:0}%" aria-label="${sh(d)}, ${s.x} of ${s.n} done">${i+1}<small>${s.n?s.x+'/'+s.n:''}</small></button>`}
  c+='<span></span>'.repeat((7-(off+n)%7)%7);
@@ -182,51 +222,101 @@ const vMonth=()=>{const m=st.m,n=mdays(m),off=(D(m).getDay()+6)%7;let c=wk.map(w
  notes.sort((a,b)=>a.k<b.k?1:-1);
  return`<div class="bar"><h2>${F(m,{month:'long',year:'numeric'})}</h2><button data-m="-1" aria-label="Previous month">‹</button><button data-m="1" aria-label="Next month">›</button></div><div class="cal">${c}</div><p class="dim" style="margin:10px 0 28px">Counts daily and 2-day plans. A black square means everything was done. Tap a day to open it.</p>
  <h2>This month by plan</h2>${rows(m,last(m),'No plans in this month yet.')}
- ${notes.length?`<h2 class="gap">Notes</h2><div class="box">${notes.map(({k,p,t})=>`<div class="lg"><b>${esc(p.name)}</b> <span class="dim">${p.plan=='monthly'?F(k,{month:'long'}):p.plan=='weekly'?'Week of '+sh(k):sh(k)}</span><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(t.n)}</div></div>`).join('')}</div>`:''}`};
+ ${notes.length?`<h2 class="gap">Notes</h2><div class="box">${notes.map(({k,p,t})=>`<div class="lg"><b>${esc(label(p))}</b> <span class="dim">${p.plan=='monthly'?F(k,{month:'long'}):p.plan=='weekly'?'Week of '+sh(k):sh(k)}</span><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(t.n)}</div></div>`).join('')}</div>`:''}`};
 const vYear=()=>{const y=st.y;let c='';for(let i=1;i<13;i++){const m=y+'-'+String(i).padStart(2,'0')+'-01';let g='<b></b>'.repeat((D(m).getDay()+6)%7);
  for(let j=0;j<mdays(m);j++){const d=plus(m,j),s=score(d);g+=`<i class="${s.x?(s.x==s.n?'a':'p'):''} ${d==today?'now':''}"></i>`}
  c+=`<div><button class="t" data-gm="${m}">${F(m,{month:'long'})}</button><div class="g">${g}</div></div>`}
  return`<div class="bar"><h2>${y}</h2><button data-y="-1" aria-label="Previous year">‹</button><button data-y="1" aria-label="Next year">›</button></div><div class="minis">${c}</div><div class="key dim"><span><i class="a"></i>All done</span><span><i class="p"></i>Some done</span><span><i></i>None done</span><span>Counts daily and 2-day plans</span></div><h2>The year by plan</h2>${rows(y+'-01-01',y+'-12-31','No plans in this year yet.')}`};
 const paused=p=>(p.pauses||[]).some(g=>!g.b);
-const vPlans=()=>`<div class="bar"><h2>All plans</h2><button id="out">Sign out</button></div>`+(plans.length?order.map(t=>{const l=plans.filter(p=>p.plan==t);return l.length?`<h2 class="gap">${P[t]}</h2><div class="box">${l.map(p=>`<div class="pl"><div><div class="nm">${esc(p.name)}</div><div class="dim">${paused(p)?'Paused · ':''}${reps[t].find(r=>r[0]==p.repeat)?.[1]||''} · from ${F(p.start,{day:'numeric',month:'short',year:'numeric'})}</div></div><button data-e="${esc(p.id)}">Edit</button>${p.repeat!='once'?`<button data-z="${esc(p.id)}">${paused(p)?'Restart':'Pause'}</button>`:''}<button data-x="${esc(p.id)}">Delete</button></div>`).join('')}</div>`:''}).join(''):first1());
+const ptab=()=>`<div class="sg">${[['plans','Plans'],['cats','Categories']].map(x=>`<button data-pt="${x[0]}" aria-pressed="${st.pt==x[0]}">${x[1]}</button>`).join('')}</div>`;
+const vCats=()=>`<div class="bar"><h2>Categories</h2><button data-kc="">Add category</button></div>`+ptab()+(live().length?`<p class="dim">Tap a subcategory to rename or remove it.</p><div class="box">${live().map(c=>`<div class="cb"><div class="hd"><h3>${esc(c.name)}</h3><button data-tm="${esc(c.id)}" aria-pressed="${!!c.time}">Record time: ${c.time?'on':'off'}</button><button data-kc="${esc(c.id)}">Rename</button><button data-kx="${esc(c.id)}">Delete</button></div><div class="chips">${subs(c).map(u=>`<button data-ks="${esc(u.id)}" data-kp="${esc(c.id)}">${esc(u.name)}</button>`).join('')}<button class="nw" data-ks="" data-kp="${esc(c.id)}">Add subcategory</button></div></div>`).join('')}</div>`:ready?'<p>No categories yet. Add your own, or start with Health, Book, Music, English and Upskill.</p><p style="margin-top:12px">'+seedB()+'</p>':'');
+/* ---- stats ---- */
+let shown={};
+function chart(id,cols,f,top,mx=Math.max(1,...cols.map(c=>c.v))){const n=cols.length,i=cols.findIndex(c=>c.id==shown[id]);
+ return`<div class="ch"><p data-r="${id}">${i>=0?cols[i].t:f}</p><div class="dim mx">${top(mx)}</div><div class="cols">${cols.map(c=>`<button data-c="${id}" data-ci="${c.id}" data-ct="${esc(c.t)}" aria-label="${esc(c.t)}" aria-pressed="${c.id==shown[id]}"><i style="--h:${c.v/mx*100}%"></i></button>`).join('')}</div><div class="xs" aria-hidden="true">${cols.map((c,j)=>`<span>${n>12&&j%7?'':c.l}</span>`).join('')}</div></div>`}
+function span(){const a=st.sa;return st.sr=='week'?[mon(a),plus(mon(a),6)]:st.sr=='month'?[first(a),last(a)]:[a.slice(0,4)+'-01-01',a.slice(0,4)+'-12-31']}
+const line=(n,o,c)=>`<div class="cr"><div class="nm">${esc(n)}</div><b class="pc">${big(o)}</b>${pbar(o)}<div class="dim">${told(o)}</div></div>`;
+const vStats=()=>{const[a,b]=span(),all=plans.flatMap(p=>wins(p,a,b)),t=sum(all),yr=st.sr=='year';
+ const ti=st.sr=='week'?F(a,{day:'numeric',month:'short'})+' to '+F(b,{day:'numeric',month:'short'}):yr?a.slice(0,4):F(a,{month:'long',year:'numeric'});
+ let bk=[];if(yr)for(let i=0;i<12;i++){const m=addM(a,i);bk.push({id:m.slice(0,7),l:F(m,{month:'narrow'}),n:F(m,{month:'long'})})}else for(let d=a;d<=b;d=plus(d,1))bk.push({id:d,l:st.sr=='week'?F(d,{weekday:'short'}):+d.slice(8),n:sh(d)});
+ const at=c=>all.filter(w=>w.x.startsWith(c.id));
+ const dn=bk.map(c=>{const v=at(c).filter(w=>w.s=='done'||w.s=='log').length;return{...c,v,t:`${c.n}: ${v} done`}}),tm=bk.map(c=>{const v=sum(at(c)).m;return{...c,v,t:`${c.n}: ${hm(v)}`}});
+ const dl=all.filter(w=>w.p.plan=='daily'),wd=wk.map((w,i)=>{const n=F(plus('2027-01-04',i),{weekday:'long'}),o=sum(dl.filter(x=>(D(x.x).getDay()+6)%7==i));return{id:'w'+i,l:F(plus('2027-01-04',i),{weekday:'short'}),v:o.pc||0,t:`${n}: ${o.pc==null?'nothing to count yet':o.pc+'% done'}`}});
+ const by={};for(const w of all)(by[cat(w.p.cat)?w.p.cat:'']||=[]).push(w);
+ const cl=[...cats.map(c=>c.id),''].filter(i=>by[i]).map(i=>{const g={};for(const w of by[i])(g[cat(i)?.subs?.[w.p.sub]?w.p.sub:'']||=[]).push(w);const ks=Object.keys(g).sort((x,y)=>!x-!y||(cat(i).subs[x].o||0)-(cat(i).subs[y].o||0));
+  return`<div class="ct">${line(i?cat(i).name:'No category',sum(by[i]))}${ks.some(x=>x)?ks.map(x=>`<div class="su">${line(x?cat(i).subs[x].name:'No subcategory',sum(g[x]))}</div>`).join(''):''}</div>`}).join('');
+ return`<div class="bar"><h2>${ti}</h2><button data-sm="-1" aria-label="Previous ${st.sr}">‹</button><button data-sm="1" aria-label="Next ${st.sr}">›</button></div><div class="sg">${['week','month','year'].map(x=>`<button data-sr="${x}" aria-pressed="${st.sr==x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>
+ ${all.length?`<div class="fig"><div><b>${t.pc==null?'–':t.pc+'<small>%</small>'}</b>completed</div><div><b>${t.done+t.log}</b>done</div><div><b>${t.miss}</b>missed</div><div><b>${t.m?(Math.round(t.m/6)/10)+'<small> h</small>':'–'}</b>time spent</div></div>
+ <p class="dim" style="margin-top:10px">Completed is done out of done and missed. ${t.left} still left to do.${t.log?` ${t.log} logged without a target ${t.log>1?'are':'is'} not in the %.`:''}</p>
+ <h2 class="gap">By category</h2><div class="box">${cl}</div>
+ <div class="two"><section><h2 class="gap">Done per ${yr?'month':'day'}</h2>${t.done+t.log?chart('dn',dn,'Tap a bar to see the number.',m=>m):'<p class="dim">Nothing ticked in this period yet.</p>'}</section>
+ ${t.m?`<section><h2 class="gap">Time per ${yr?'month':'day'}</h2>${chart('tm',tm,'Tap a bar to see the time.',hm)}</section>`:''}
+ ${st.sr!='week'&&dl.some(w=>w.s=='done')?`<section><h2 class="gap">Daily plans by weekday</h2>${chart('wd',wd,'Share of daily plans done. Tap a bar.',m=>m+'%',100)}</section>`:''}</div>`:`<p>${ready?'Nothing is planned in this period yet.':''}</p>`}`};
+const vPlans=()=>st.pt=='cats'?vCats():`<div class="bar"><h2>All plans</h2><button id="out">Sign out</button></div>`+ptab()+(plans.length?order.map(t=>{const l=plans.filter(p=>p.plan==t);return l.length?`<h2 class="gap">${P[t]}</h2><div class="box">${l.map(p=>`<div class="pl"><div><div class="nm">${esc(label(p))}</div><div class="dim">${place(p)?esc(place(p))+' · ':''}${paused(p)?'Paused · ':''}${reps[t].find(r=>r[0]==p.repeat)?.[1]||''} · from ${F(p.start,{day:'numeric',month:'short',year:'numeric'})}</div></div><button data-e="${esc(p.id)}">Edit</button>${p.repeat!='once'?`<button data-z="${esc(p.id)}">${paused(p)?'Restart':'Pause'}</button>`:''}<button data-x="${esc(p.id)}">Delete</button></div>`).join('')}</div>`:''}).join(''):first1());
 function draw(){const a=document.activeElement,f=a&&$('view').contains(a)?[...a.attributes].filter(x=>x.name.startsWith('data-')).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join(''):'';
- $('view').innerHTML={day:vDay,month:vMonth,year:vYear,plans:vPlans}[st.v]();
+ $('view').innerHTML={day:vDay,month:vMonth,year:vYear,stats:vStats,plans:vPlans}[st.v]();
  if(f)$('view').querySelector(f)?.focus({preventScroll:true});
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v==st.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 
 /* ---- forms ---- */
 let tm;function toast(s,undo){const t=$('toast'),b=t.lastChild;t.firstChild.textContent=s;b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,undo?8000:4000)}
-function setType(t,rep){form.plan=t;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==t));$('ph').textContent=hint[t];$('pr').innerHTML=reps[t].map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');$('pr').value=rep||reps[t][0][0]}
+function setType(t,rep){form.plan=t;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==t));$('ph').textContent=hint[t];$('pr').innerHTML=reps[t].map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');$('pr').value=rep||reps[t][0][0];$('prl').textContent=t=='flex'?'Target':'Repeat'}
+const starter=[['health','Health',['Football']],['book','Book',[]],['music','Music',[]],['english','English',['Watch English movie']],['upskill','Upskill',['Learn WPF']]];
+const seedB=()=>ready&&!cats.length?`<button type="button" data-seed>Add the 5 starter categories</button>`:'';
+function seed(){for(const[i,[id,name,l]]of starter.entries()){const v={name,o:i+1,off:0,time:id=='health',subs:Object.fromEntries(l.map((n,j)=>['s'+j,{name:n,o:j+1,off:0}]))};cats=[...cats,{id,...v}];saveCat(id,v,true).catch(()=>{})}if($('pd').open)pick();draw()}
+function pick(){const c=cat(form.cat),us=subs(c),keep=form.sub&&!us.some(u=>u.id==form.sub)&&c?.subs?.[form.sub];
+ $('pc').innerHTML=cats.filter(x=>!x.off||x.id==form.cat).map(x=>`<button type="button" data-fc="${esc(x.id)}" aria-pressed="${x.id==form.cat}">${esc(x.name)}</button>`).join('')+seedB()+'<button type="button" class="nw" data-kc="">New</button>';
+ $('pub').hidden=!c;$('pu').innerHTML=c?[...us,...(keep?[{id:form.sub,name:keep.name}]:[])].map(u=>`<button type="button" data-fu="${esc(u.id)}" aria-pressed="${u.id==form.sub}">${esc(u.name)}</button>`).join('')+`<button type="button" class="nw" data-ks="" data-kp="${esc(c.id)}">New</button>`:'';
+ const n=c?.subs?.[form.sub]?.name||c?.name||'';$('pnl').textContent=n?'Name (optional)':'Name';$('pn').placeholder=n;$('pw').textContent=n?`Leave the name empty to call it “${n}”.`:'Pick a category, or type a name.'}
+function openName(o){if(!ready)return toast('Still loading. Try again in a moment.');kf=o;const c=cat(o.c),u=c?.subs?.[o.u];$('kt').textContent=o.sub?(u?'Edit subcategory':'New subcategory in '+c.name):c?'Rename category':'New category';$('kn').value=o.sub?u?.name||'':c?.name||'';$('kw').textContent='';
+ $('kf').querySelector('[data-kd]')?.remove();if(u)$('kf').querySelector('.row').insertAdjacentHTML('afterbegin','<button type="button" data-kd>Remove</button>');$('kd').showModal();$('kn').focus()}
+const undoCat=(m,id,back)=>toast(m,()=>saveCat(id,back).catch(()=>{}));
+$('kf').onsubmit=e=>{e.preventDefault();const n=$('kn').value.trim(),o=kf;if(!n)return;const nid=()=>db.collection('cats').doc().id,c=cat(o.c),same=x=>x.name.toLowerCase()==n.toLowerCase();
+ const list=o.sub?Object.entries(c.subs||{}).map(([id,x])=>({id,...x})):cats,me=o.sub?o.u:o.c,hit=list.find(x=>same(x)&&x.id!=me);
+ if(hit&&!hit.off||hit&&me)return $('kw').textContent='That name is already used.';
+ $('kd').close();let id=me||hit?.id||nid();
+ if(o.sub){const v={name:n,off:0,o:c.subs?.[id]?.o??Date.now()};saveCat(c.id,{subs:{[id]:v}}).catch(()=>{});cats=cats.map(x=>x.id==c.id?{...x,subs:{...x.subs,[id]:v}}:x);if($('pd').open)form.sub=id}
+ else{const old=cat(id),v=old?{name:n,off:0}:{name:n,off:0,time:false,o:Date.now(),subs:{}};saveCat(id,v,!old).catch(()=>{});cats=old?cats.map(x=>x.id==id?{...x,...v}:x):[...cats,{id,...v}];if($('pd').open){form.cat=id;form.sub=''}}
+ if($('pd').open)pick();draw()};
 function openPlan(p,t){if(!ready)return toast('Still loading. Try again in a moment.');
- form={id:p?.id||null};$('pt').textContent=p?'Edit plan':'Add plan';$('pn').value=p?.name||'';$('ps').value=p?.start||(st.v=='day'?st.d:open0);setType(p?.plan||t,p?.repeat);
+ form={id:p?.id||null,cat:p?.cat||'',sub:p?.sub||''};pick();$('pt').textContent=p?'Edit plan':'Add plan';$('pn').value=p?.name||'';$('ps').value=p?.start||(st.v=='day'?st.d:open0);setType(p?.plan||t,p?.repeat);
  const used=!!p&&Object.values(days).some(x=>x.t?.[p.id]);
- document.querySelectorAll('#seg button').forEach(b=>b.disabled=used);$('pr').disabled=used;$('ps').disabled=used;$('lock').hidden=!used;$('lock').textContent='This plan already has ticks or notes, so only its name can change. For a new type or date, pause it and add a new plan.';
- $('pd').showModal();if(!p)$('pn').focus()}
-function openNote(id,k,txt){const p=plans.find(x=>x.id==id);if(!p)return;note={id,k};$('nh').textContent=p.name;$('ns').textContent=p.plan=='monthly'?F(k,{month:'long',year:'numeric'}):k==endOf(p,k)?sh(k):sh(k)+' to '+sh(endOf(p,k));$('nn').value=txt??tick(id,k).n??'';$('nd').showModal()}
-$('pf').onsubmit=e=>{e.preventDefault();const name=$('pn').value.trim(),start=$('ps').value;if(!name||!start)return;
- const old=plans.find(p=>p.id==form.id),p={pauses:[],at:new Date().toISOString(),...old,id:form.id||db.collection('plans').doc().id,name,plan:form.plan,start,repeat:$('pr').value};
+ document.querySelectorAll('#seg button').forEach(b=>b.disabled=used);$('pr').disabled=used&&p.plan!='flex';$('ps').disabled=used;$('lock').hidden=!used;$('lock').textContent=p?.plan=='flex'?'This plan already has ticks or notes, so its type and start date can’t change. A new target also applies to past weeks.':'This plan already has ticks or notes, so only its category and name can change. For a new type or date, pause it and add a new plan.';
+ $('pd').showModal()}
+function openNote(id,k,txt){const p=plans.find(x=>x.id==id);if(!p)return;note={id,k};$('nh').textContent=label(p);{const t=tick(id,k);$('tb').hidden=!(cat(p.cat)?.time||t.m);$('nhr').value=t.m?Math.floor(t.m/60):'';$('nmi').value=t.m?t.m%60:''}$('ns').textContent=p.plan=='monthly'?F(k,{month:'long',year:'numeric'}):k==endOf(p,k)?sh(k):sh(k)+' to '+sh(endOf(p,k));$('nn').value=txt??tick(id,k).n??'';$('nd').showModal()}
+$('pf').onsubmit=e=>{e.preventDefault();const name=$('pn').value.trim(),start=$('ps').value;if(!start)return;if(!name&&!form.cat){$('pw').textContent='Pick a category, or type a name.';$('pn').focus();return}
+ const old=plans.find(p=>p.id==form.id),p={pauses:[],at:new Date().toISOString(),...old,id:form.id||db.collection('plans').doc().id,name,cat:form.cat||'',sub:form.sub||'',plan:form.plan,start,repeat:$('pr').value};
  $('pd').close();const isNew=!old;plans=old?plans.map(x=>x.id==p.id?p:x):[...plans,p];draw();
  savePlan(p).then(()=>toast(isNew?(p.start>st.d||st.v!='day'?'Plan added. It starts on '+sh(p.start)+'.':'Plan added.'):'Plan saved.'),()=>{plans=old?plans.map(x=>x.id==p.id?old:x):plans.filter(x=>x.id!=p.id);draw()})};
-$('nf').onsubmit=e=>{e.preventDefault();$('nd').close();const n=$('nn').value.trim();if(n!=(tick(note.id,note.k).n||''))saveTick(note.id,note.k,{n})};
+$('nf').onsubmit=e=>{e.preventDefault();$('nd').close();const n=$('nn').value.trim(),o=tick(note.id,note.k),m=Math.min(5999,Math.max(0,Math.round(+$('nhr').value*60+ +$('nmi').value)||0));if(n!=(o.n||'')||m!=(o.m||0))saveTick(note.id,note.k,{n,m,...(m&&!o.d?{on:st.d}:{})})};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const s=b.dataset,p=i=>plans.find(x=>x.id==i);
  if(s.v){st.v=s.v;draw();scrollTo(0,0)}else if(s.add)openPlan(null,s.add);else if('close'in s)b.closest('dialog').close();else if(s.p)setType(s.p);
+ else if('seed'in s){if(!cats.length)seed()}else if('fc'in s){form.sub='';form.cat=form.cat==s.fc?'':s.fc;pick()}else if(s.fu){form.sub=form.sub==s.fu?'':s.fu;pick()}
+ else if('ks'in s)openName({sub:1,c:s.kp,u:s.ks});else if('kc'in s)openName({c:s.kc});
+ else if('kd'in s){const{c,u}=kf,n=cat(c).subs[u].name;$('kd').close();saveCat(c,{subs:{[u]:{off:1}}}).then(()=>undoCat(`Removed “${n}”. Plans using it keep the name.`,c,{subs:{[u]:{off:0}}}),()=>{})}
+ else if(s.kx){const c=cat(s.kx);saveCat(c.id,{off:1}).then(()=>undoCat(`Deleted “${c.name}”. Plans using it keep the name.`,c.id,{off:0}),()=>{})}
+ else if(s.tm)saveCat(s.tm,{time:!cat(s.tm).time}).catch(()=>{});
+ else if(s.pt){st.pt=s.pt;draw()}else if(s.sr){st.sr=s.sr;shown={};draw()}else if(s.sm){const n=+s.sm;st.sa=st.sr=='week'?plus(st.sa,7*n):addM(st.sa,st.sr=='month'?n:12*n);shown={};draw()}
+ else if(s.c){shown[s.c]=shown[s.c]==s.ci?'':s.ci;draw()}
  else if(s.d){st.d=s.d;draw()}else if(s.go){st.d=s.go;st.v='day';draw();scrollTo(0,0)}
  else if(s.m){st.m=addM(st.m,+s.m);draw()}else if(s.gm){st.m=s.gm;st.v='month';draw();scrollTo(0,0)}else if(s.y){st.y+=+s.y;draw()}
- else if(s.t)saveTick(s.t,s.k,{d:tick(s.t,s.k).d?0:1});else if(s.n)openNote(s.n,s.k);else if(s.e)openPlan(p(s.e));
+ else if(s.t)saveTick(s.t,s.k,tick(s.t,s.k).d?{d:0}:{d:1,on:st.d});else if(s.n)openNote(s.n,s.k);else if(s.e)openPlan(p(s.e));
  else if(s.z){const o=p(s.z),g=paused(o)?o.pauses.map(x=>x.b?x:{...x,b:plus(today,-1)}).filter(x=>x.a<=x.b):[...(o.pauses||[]),{a:today}];savePlan({...o,pauses:g}).then(()=>toast(paused(o)?'Plan restarted.':'Plan paused. Past ticks are kept.'),()=>{})}
- else if(s.x){const o=p(s.x);queue('p'+o.id,()=>db.doc('plans/'+o.id).delete()).then(()=>toast('Deleted “'+(o.name.length>30?o.name.slice(0,30)+'…':o.name)+'”.',()=>savePlan(o).catch(()=>{})),fail)}});
+ else if(s.x){const o=p(s.x),on=label(o);queue('p'+o.id,()=>db.doc('plans/'+o.id).delete()).then(()=>toast('Deleted “'+(on.length>30?on.slice(0,30)+'…':on)+'”.',()=>savePlan(o).catch(()=>{})),fail)}});
 
 /* ---- start ---- */
 const roll=()=>{const n=S(new Date());if(n!=today){if(st.d==today)st.d=n;today=n;draw()}};
+document.addEventListener('pointerover',e=>{const b=e.target.closest?.('[data-c]');if(b)document.querySelector(`[data-r="${b.dataset.c}"]`).textContent=b.dataset.ct});
 setInterval(roll,30000);document.addEventListener('visibilitychange',roll);
 function start(h){if(h?.st){Object.assign(st,h.st);if(h.note)h.wait=1}draw();
  const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
  let timer;storage.then(()=>timer=setTimeout(()=>say('Your plans can’t be reached yet. Check your internet. This page keeps trying.'),10000));
- const got={},on=(c,s,f)=>{f(s);if(!s.metadata.fromCache)got[c]=1;if(got.p&&got.d&&!ready){ready=1;clearTimeout(timer);say('');
-  if(h?.form){openPlan(plans.find(p=>p.id==h.form.id),h.form.plan);if(!$('ps').disabled)setType(h.form.plan,h.form.r);$('pn').value=h.form.n;$('ps').value=h.form.s}else if(h?.note)openNote(h.note.id,h.note.k,h.note.t)}draw()};
+ const got={},on=(c,s,f)=>{f(s);if(!s.metadata.fromCache)got[c]=1;if(got.p&&got.d&&got.c&&!ready){ready=1;clearTimeout(timer);say('');
+  if(h?.form){openPlan(plans.find(p=>p.id==h.form.id),h.form.plan);if(!$('ps').disabled)setType(h.form.plan,h.form.r);form.cat=h.form.cat||'';form.sub=h.form.sub||'';pick();$('pn').value=h.form.n;$('ps').value=h.form.s}else if(h?.note){openNote(h.note.id,h.note.k,h.note.t);$('nhr').value=h.note.h||'';$('nmi').value=h.note.m||''}}draw()};
  const err=()=>{clearTimeout(timer);ready=0;say('The connection to your saved plans stopped. Close this page and open it again.');draw()};
  storage.then(x=>{db=x;
   db.collection('plans').onSnapshot(s=>on('p',s,s=>plans=s.docs.map(d=>({...d.data(),id:d.id})).filter(p=>P[p.plan]&&/^\d{4}-\d\d-\d\d$/.test(p.start)).sort((a,b)=>String(a.at)<String(b.at)?-1:1)),err);
+  db.collection('cats').onSnapshot(s=>on('c',s,s=>{cats=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.o||0)-(b.o||0));if($('pd').open)pick()}),err);
   db.collection('days').onSnapshot(s=>on('d',s,s=>{days={};s.docs.forEach(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.id))days[d.id]=d.data()})}),err)},err)}
 start();
 }
